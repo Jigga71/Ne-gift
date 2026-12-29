@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Special Surprise</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;1,600&family=Quicksand:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      /* Pinkish Hello Kitty-inspired pastel polka-dot & gingham texture for the wrapped gift stage */
+      background-color: #ffe4ec;
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.72) 2.5px, transparent 2.5px),
+        linear-gradient(90deg, rgba(244, 114, 182, 0.08) 50%, transparent 50%),
+        linear-gradient(0deg, rgba(244, 114, 182, 0.08) 50%, transparent 50%),
+        linear-gradient(135deg, #ffe4ec 0%, #ffd1e3 50%, #fff0f6 100%);
+      background-size: 28px 28px, 40px 40px, 40px 40px, 100% 100%;
+      color: #451a03;
+      transition: background 0.6s ease;
+    }
+
+    /* Switch back to the original warm cozy backdrop once the gift is unwrapped */
+    body.unwrapped {
+      background-color: #fff7ed;
+      background-image: linear-gradient(135deg, #fff7ed 0%, #ffedd5 50%, #fef3c7 100%);
+      background-size: 100% 100%;
+    }
+
+    .font-kawaii {
+      font-family: 'Quicksand', 'Inter', sans-serif;
+    }
+
+    /* Subtle floating hearts & sparkles on the initial gift screen */
+    .kawaii-bg-decor {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+      transition: opacity 0.45s ease;
+    }
+
+    body.unwrapped .kawaii-bg-decor {
+      opacity: 0;
+    }
+
+    .kawaii-float {
+      position: absolute;
+      user-select: none;
+      opacity: 0.65;
+      animation: floatDecor 4.8s ease-in-out infinite;
+    }
+
+    @keyframes floatDecor {
+      0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); }
+      50% { transform: translateY(-12px) rotate(8deg) scale(1.08); }
+    }
+
+    .font-display {
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* 3D-Styled Floating Gift Box */
+    .gift-stage {
+      perspective: 1000px;
+    }
+
+    .gift-wrapper {
+      position: relative;
+      width: 220px;
+      height: 220px;
+      margin: 0 auto;
+      cursor: pointer;
+      animation: floatBox 3.4s ease-in-out infinite;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .gift-wrapper:hover {
+      transform: scale(1.06) rotate(-1deg);
+    }
+
+    .gift-wrapper.unwrapping {
+      animation: shakeAnticipation 0.45s ease forwards;
+    }
+
+    .gift-wrapper.opened {
+      animation: fadeOutBox 0.5s ease 0.3s forwards;
+      pointer-events: none;
+    }
+
+    @keyframes floatBox {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-14px) rotate(1deg); }
+    }
+
+    @keyframes shakeAnticipation {
+      0% { transform: scale(1) rotate(0deg); }
+      20% { transform: scale(1.05) rotate(-5deg); }
+      40% { transform: scale(1.08) rotate(5deg); }
+      60% { transform: scale(1.1) rotate(-4deg); }
+      80% { transform: scale(1.12) rotate(3deg); }
+      100% { transform: scale(1.06) rotate(0deg); }
+    }
+
+    @keyframes fadeOutBox {
+      to {
+        opacity: 0;
+        transform: scale(0.78) translateY(36px);
+      }
+    }
+
+    /* Soft shadow beneath the floating box */
+    .gift-shadow {
+      width: 170px;
+      height: 22px;
+      background: radial-gradient(ellipse at center, rgba(219, 39, 119, 0.25) 0%, rgba(219, 39, 119, 0) 72%);
+      margin: 12px auto 0;
+      animation: shadowPulse 3.4s ease-in-out infinite;
+    }
+
+    @keyframes shadowPulse {
+      0%, 100% { transform: scale(1); opacity: 0.7; }
+      50% { transform: scale(0.84); opacity: 0.4; }
+    }
+
+    /* Gift Box Base - Glossy Pink & White Striped */
+    .gift-base {
+      position: absolute;
+      bottom: 0;
+      left: 16px;
+      width: 188px;
+      height: 138px;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          #ff85b3 0px,
+          #ff85b3 20px,
+          #fff5f8 20px,
+          #fff5f8 36px
+        );
+      border: 3px solid #f472b6;
+      border-radius: 18px;
+      box-shadow: 0 18px 36px -10px rgba(219, 39, 119, 0.34), inset -8px -8px 18px rgba(219, 39, 119, 0.14), inset 6px 6px 14px rgba(255, 255, 255, 0.65);
+      overflow: hidden;
+    }
+
+    .gift-ribbon-v {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 34px;
+      height: 100%;
+      background: linear-gradient(90deg, #e11d48, #fb7185 38%, #fda4af 52%, #fb7185 65%, #e11d48);
+      box-shadow: 0 0 10px rgba(190, 18, 60, 0.18);
+    }
+
+    .gift-ribbon-h {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      transform: translateY(-50%);
+      width: 100%;
+      height: 28px;
+      background: linear-gradient(180deg, #e11d48, #fb7185 38%, #fda4af 52%, #fb7185 65%, #e11d48);
+    }
+
+    /* Gift Box Lid - Glossy Pink */
+    .gift-lid {
+      position: absolute;
+      top: 38px;
+      left: 6px;
+      width: 208px;
+      height: 48px;
+      background: linear-gradient(145deg, #ffc2d4 0%, #ff85b3 55%, #f472b6 100%);
+      border: 3px solid #f472b6;
+      border-radius: 16px;
+      box-shadow: 0 10px 20px rgba(219, 39, 119, 0.24), inset 0 4px 12px rgba(255, 255, 255, 0.6);
+      transform-origin: left bottom;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+      z-index: 10;
+    }
+
+    .gift-lid-ribbon {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 34px;
+      height: 100%;
+      background: linear-gradient(90deg, #e11d48, #fb7185 38%, #fda4af 52%, #fb7185 65%, #e11d48);
+      border-radius: 2px;
+    }
+
+    /* Big Strawberry-Red Hello Kitty-Style Bow */
+    .gift-bow {
+      position: absolute;
+      top: -42px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 112px;
+      height: 52px;
+      z-index: 12;
+    }
+
+    .bow-loop {
+      position: absolute;
+      bottom: 2px;
+      width: 52px;
+      height: 42px;
+      background: linear-gradient(145deg, #fb7185 0%, #e11d48 75%);
+      border: 4px solid #fff1f2;
+      border-radius: 50% 50% 18% 50%;
+      box-shadow: 0 6px 14px rgba(190, 18, 60, 0.28), inset 0 4px 8px rgba(255, 255, 255, 0.35);
+    }
+
+    .bow-loop.left {
+      left: 2px;
+      transform: rotate(-16deg);
+    }
+
+    .bow-loop.right {
+      right: 2px;
+      border-radius: 50% 50% 50% 18%;
+      transform: rotate(16deg);
+    }
+
+    .bow-knot {
+      position: absolute;
+      bottom: 4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 30px;
+      height: 28px;
+      background: radial-gradient(circle at 35% 30%, #fda4af 0%, #f43f5e 45%, #be123c 100%);
+      border: 3px solid #fff1f2;
+      border-radius: 50%;
+      box-shadow: 0 4px 10px rgba(190, 18, 60, 0.3);
+    }
+
+    .gift-wrapper.opened .gift-lid {
+      transform: translateY(-130px) translateX(-40px) rotate(-38deg);
+      opacity: 0;
+    }
+
+    /* Soft Pink Glow Burst Inside */
+    .box-glow {
+      position: absolute;
+      top: 52px;
+      left: 50%;
+      transform: translateX(-50%) scale(0.2);
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 240, 246, 0.95) 0%, rgba(244, 114, 182, 0.45) 45%, rgba(255, 255, 255, 0) 75%);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.6s ease, opacity 0.6s ease;
+    }
+
+    .gift-wrapper.opened .box-glow {
+      transform: translateX(-50%) scale(2.1);
+      opacity: 1;
+    }
+
+    /* Kitten Reveal Frame */
+    .kitten-reveal {
+      opacity: 0;
+      transform: translateY(28px) scale(0.92);
+      pointer-events: none;
+      transition: opacity 0.7s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .kitten-reveal.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    /* Subtle breathing motion while purring */
+    .kitten-photo-wrap.purring {
+      animation: gentlePurrPulse 2.6s ease-in-out infinite;
+    }
+
+    @keyframes gentlePurrPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.015); }
+    }
+
+    /* Cozy wooden serving board & Cat Burger frame */
+    .serving-board {
+      position: relative;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(120, 53, 15, 0.04) 0px,
+          rgba(120, 53, 15, 0.04) 2px,
+          transparent 2px,
+          transparent 18px
+        ),
+        linear-gradient(145deg, #d6b28e 0%, #b8875a 55%, #9c6b3f 100%);
+      border: 4px solid #784b26;
+      box-shadow:
+        0 24px 48px -12px rgba(120, 53, 15, 0.38),
+        inset 0 2px 6px rgba(255, 255, 255, 0.35),
+        inset 0 -6px 14px rgba(69, 26, 3, 0.25);
+    }
+
+    .burger-stack {
+      position: relative;
+      width: 100%;
+      max-width: 310px;
+      margin: 0 auto;
+      filter: drop-shadow(0 16px 20px rgba(69, 26, 3, 0.32));
+    }
+
+    /* Top Bun with sesame seeds */
+    .burger-top-bun {
+      position: relative;
+      width: 96%;
+      height: 76px;
+      margin: 0 auto -10px;
+      background: radial-gradient(circle at 32% 28%, #fcd34d 0%, #f59e0b 45%, #b45309 100%);
+      border-radius: 50% 50% 16px 16px / 95% 95% 18% 18%;
+      box-shadow: inset 0 -10px 16px rgba(120, 53, 15, 0.25), inset 0 8px 14px rgba(255, 251, 235, 0.45);
+      z-index: 4;
+    }
+
+    .sesame-seed {
+      position: absolute;
+      width: 10px;
+      height: 5px;
+      background: #fef9c3;
+      border-radius: 50%;
+      box-shadow: 0 1px 2px rgba(120, 53, 15, 0.35);
+    }
+
+    /* Wavy crisp lettuce & melted cheese accents */
+    .burger-lettuce {
+      position: relative;
+      width: 100%;
+      height: 22px;
+      margin: 0 auto -8px;
+      z-index: 5;
+    }
+
+    .burger-cheese {
+      position: relative;
+      width: 94%;
+      height: 16px;
+      margin: -6px auto -8px;
+      background: linear-gradient(180deg, #fde047 0%, #facc15 100%);
+      border-radius: 6px;
+      box-shadow: 0 4px 8px rgba(120, 53, 15, 0.2);
+      z-index: 3;
+    }
+
+    .cheese-drip {
+      position: absolute;
+      bottom: -10px;
+      width: 22px;
+      height: 16px;
+      background: #facc15;
+      border-radius: 0 0 12px 12px;
+    }
+
+    /* Kitten "Patty" nestled inside the burger */
+    .kitten-patty {
+      position: relative;
+      width: 92%;
+      margin: 0 auto;
+      border-radius: 34px;
+      overflow: hidden;
+      border: 4px solid #78350f;
+      background: #451a03;
+      box-shadow: inset 0 0 16px rgba(0, 0, 0, 0.35);
+      z-index: 2;
+      cursor: pointer;
+    }
+
+    /* Subtle hover/focus hint overlay on the burger photo */
+    .photo-hover-hint {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(69, 26, 3, 0.38);
+      color: #fffbeb;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+
+    .kitten-patty:hover .photo-hover-hint,
+    .kitten-patty:focus-visible .photo-hover-hint {
+      opacity: 1;
+    }
+
+    /* Bottom Bun */
+    .burger-bottom-bun {
+      position: relative;
+      width: 96%;
+      height: 44px;
+      margin: -10px auto 0;
+      background: linear-gradient(180deg, #f59e0b 0%, #d97706 55%, #92400e 100%);
+      border-radius: 12px 12px 26px 26px / 12px 12px 30px 30px;
+      box-shadow: inset 0 6px 10px rgba(254, 243, 199, 0.3), inset 0 -6px 12px rgba(69, 26, 3, 0.3);
+      z-index: 1;
+    }
+
+    /* Cozy checkered napkin corner behind the burger */
+    .napkin-accent {
+      background-image:
+        linear-gradient(45deg, rgba(220, 38, 38, 0.12) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(220, 38, 38, 0.12) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(220, 38, 38, 0.12) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(220, 38, 38, 0.12) 75%);
+      background-size: 16px 16px;
+      background-color: #fffbeb;
+    }
+
+    .dish-badge {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(6px);
+      color: #92400e;
+      box-shadow: 0 6px 16px rgba(69, 26, 3, 0.22);
+    }
+
+    /* Kawaii Sign Up / Log In Modal */
+    .auth-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      background: rgba(131, 24, 67, 0.28);
+      backdrop-filter: blur(6px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .auth-modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .auth-modal-card {
+      width: 100%;
+      max-width: 360px;
+      background: linear-gradient(180deg, #fff5f8 0%, #ffe4ec 100%);
+      border: 3px solid #f472b6;
+      border-radius: 28px;
+      box-shadow:
+        0 24px 48px -12px rgba(219, 39, 119, 0.38),
+        inset 0 2px 10px rgba(255, 255, 255, 0.85);
+      transform: translateY(18px) scale(0.95);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .auth-modal-backdrop.open .auth-modal-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .auth-tab {
+      transition: all 0.25s ease;
+    }
+
+    .auth-tab.active {
+      background: linear-gradient(135deg, #fb7185 0%, #f43f5e 60%, #ec4899 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(244, 63, 94, 0.3);
+    }
+
+    .auth-input {
+      background: rgba(255, 255, 255, 0.92);
+      border: 2px solid #fbcfe8;
+      color: #831843;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .auth-input:focus {
+      outline: none;
+      border-color: #f472b6;
+      box-shadow: 0 0 0 4px rgba(244, 114, 182, 0.2);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center px-4 py-8">
+
+  <!-- Decorative floating hearts & sparkles visible only while the gift is wrapped -->
+  <div class="kawaii-bg-decor" aria-hidden="true">
+    <span class="kawaii-float text-2xl text-pink-400" style="top: 12%; left: 10%; animation-delay: 0s;">&#10084;</span>
+    <span class="kawaii-float text-xl text-rose-300" style="top: 22%; right: 14%; animation-delay: 0.8s;">&#10022;</span>
+    <span class="kawaii-float text-3xl text-pink-300" style="bottom: 18%; left: 12%; animation-delay: 1.4s;">&#10023;</span>
+    <span class="kawaii-float text-2xl text-rose-400" style="bottom: 16%; right: 12%; animation-delay: 2.1s;">&#10084;</span>
+    <span class="kawaii-float text-lg text-pink-400" style="top: 52%; left: 6%; animation-delay: 1.1s;">&#10022;</span>
+    <span class="kawaii-float text-xl text-pink-300" style="top: 46%; right: 8%; animation-delay: 0.5s;">&#9825;</span>
+  </div>
+
+  <!-- Discreet Top-Right Auth Bar -->
+  <header class="fixed top-3 right-3 sm:top-4 sm:right-4 z-40 flex items-center gap-2 font-kawaii">
+    <button
+      id="topAuthBtn"
+      type="button"
+      class="px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-pink-700 bg-white/85 hover:bg-white border-2 border-pink-200 shadow-sm backdrop-blur-sm transition active:scale-95"
+    >
+      Log In / Sign Up
+    </button>
+
+    <div
+      id="topUserBar"
+      class="hidden items-center gap-2 px-3 py-1.5 rounded-full bg-white/90 border-2 border-pink-200 shadow-sm backdrop-blur-sm"
+    >
+      <span id="topUserEmail" class="text-xs font-bold text-pink-700 max-w-[140px] sm:max-w-[200px] truncate"></span>
+      <button
+        id="topLogoutBtn"
+        type="button"
+        class="px-3 py-1 rounded-full text-[11px] font-bold text-white bg-pink-500 hover:bg-pink-600 transition active:scale-95"
+      >
+        Log Out
+      </button>
+    </div>
+  </header>
+
+  <main class="relative z-10 w-full max-w-md mx-auto flex flex-col items-center justify-center">
+
+    <!-- STAGE 1: Wrapped Gift Box -->
+    <section id="giftLanding" class="w-full text-center flex flex-col items-center">
+      <div class="gift-stage my-6">
+        <div id="giftBox" class="gift-wrapper" role="button" tabindex="0" aria-label="Open gift box">
+          <div class="box-glow"></div>
+          <div class="gift-lid">
+            <div class="gift-bow">
+              <div class="bow-loop left"></div>
+              <div class="bow-loop right"></div>
+              <div class="bow-knot"></div>
+            </div>
+            <div class="gift-lid-ribbon"></div>
+          </div>
+          <div class="gift-base">
+            <div class="gift-ribbon-v"></div>
+            <div class="gift-ribbon-h"></div>
+          </div>
+        </div>
+        <div class="gift-shadow"></div>
+      </div>
+
+      <button
+        id="unwrapBtn"
+        class="font-kawaii mt-6 px-9 py-3.5 rounded-full font-bold text-white border-2 border-white/90 shadow-lg transition-all duration-300 hover:shadow-xl hover:-translate-y-0.5 active:scale-95 text-sm sm:text-base tracking-wide"
+        style="background: linear-gradient(135deg, #fb7185 0%, #f43f5e 55%, #ec4899 100%); box-shadow: 0 10px 24px -6px rgba(244, 63, 94, 0.45);"
+      >
+        Open Gift
+      </button>
+    </section>
+
+    <!-- STAGE 2: Only the Real-Life Kitten -->
+    <section id="kittenSection" class="kitten-reveal hidden w-full flex flex-col items-center">
+      <div id="kittenPhotoWrap" class="kitten-photo-wrap serving-board w-full rounded-3xl px-4 pt-6 pb-5">
+        <!-- Decorative gingham napkin tucked under the burger -->
+        <div class="napkin-accent absolute -bottom-1 -right-1 w-28 h-28 rounded-tl-3xl rounded-br-3xl opacity-80 pointer-events-none"></div>
+
+        <!-- The Fresh Kitten Burger -->
+        <div class="burger-stack" aria-label="Fresh Kitten Burger">
+          <!-- Top Bun with Sesame Seeds -->
+          <div class="burger-top-bun">
+            <span class="sesame-seed" style="top: 22px; left: 22%; transform: rotate(-18deg);"></span>
+            <span class="sesame-seed" style="top: 14px; left: 42%; transform: rotate(12deg);"></span>
+            <span class="sesame-seed" style="top: 20px; left: 64%; transform: rotate(-8deg);"></span>
+            <span class="sesame-seed" style="top: 38px; left: 31%; transform: rotate(22deg);"></span>
+            <span class="sesame-seed" style="top: 34px; left: 54%; transform: rotate(-16deg);"></span>
+            <span class="sesame-seed" style="top: 42px; left: 74%; transform: rotate(14deg);"></span>
+            <span class="sesame-seed" style="top: 48px; left: 16%; transform: rotate(8deg);"></span>
+          </div>
+
+          <!-- Crisp Wavy Lettuce SVG -->
+          <div class="burger-lettuce">
+            <svg viewBox="0 0 320 26" class="w-full h-full block" preserveAspectRatio="none">
+              <path d="M0,10 Q20,24 40,10 T80,10 T120,10 T160,10 T200,10 T240,10 T280,10 T320,10 L320,22 Q300,26 280,18 T240,18 T200,18 T160,18 T120,18 T80,18 T40,18 T0,18 Z" fill="#22c55e" />
+              <path d="M0,10 Q20,22 40,8 T80,8 T120,8 T160,8 T200,8 T240,8 T280,8 T320,8" fill="none" stroke="#86efac" stroke-width="2.5" stroke-linecap="round" />
+            </svg>
+          </div>
+
+          <!-- Melted Cheese Layer -->
+          <div class="burger-cheese">
+            <span class="cheese-drip" style="left: 18%;"></span>
+            <span class="cheese-drip" style="left: 68%; height: 20px; width: 26px;"></span>
+          </div>
+
+          <!-- Real-Life Kitten Nestled Inside as the "Patty" -->
+          <div
+            id="burgerPhotoSlot"
+            class="kitten-patty"
+            role="button"
+            tabindex="0"
+            aria-label="Click to change the photo inside the burger"
+            title="Click to insert your own photo"
+          >
+            <img
+              id="kittenImg"
+              src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=900&q=85"
+              alt="Cute happy kitten nestled inside a playful burger bun"
+              class="w-full aspect-[5/4] object-cover object-center block"
+              onerror="this.onerror=null;this.src='https://placehold.co/600x480/fef3c7/92400e?text=Fresh+Kitten+Burger';"
+            />
+            <div class="photo-hover-hint">
+              <span class="px-3 py-1 rounded-full bg-amber-950/75 border border-amber-200/40 backdrop-blur-sm">
+                Change photo
+              </span>
+            </div>
+          </div>
+
+          <!-- Hidden File Input for Custom Photo Upload -->
+          <input
+            id="photoUploadInput"
+            type="file"
+            accept="image/*"
+            class="hidden"
+            aria-hidden="true"
+          />
+
+          <!-- Bottom Bun -->
+          <div class="burger-bottom-bun"></div>
+        </div>
+
+        <!-- Playful Menu Label -->
+        <div class="relative z-10 mt-4 flex justify-center">
+          <div class="dish-badge px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide whitespace-nowrap">
+            Today's Special: Fresh Kitten Burger
+          </div>
+        </div>
+      </div>
+
+      <!-- Minimal Controls -->
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-2.5">
+        <button
+          id="meowBtn"
+          class="px-5 py-2.5 rounded-full text-sm font-medium text-white shadow-md transition-all hover:shadow-lg active:scale-95"
+          style="background: linear-gradient(135deg, #f59e0b, #b45309);"
+        >
+          Meow
+        </button>
+        <button
+          id="purrBtn"
+          class="px-5 py-2.5 rounded-full text-sm font-medium bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 shadow-sm transition-all active:scale-95"
+        >
+          Purr: Off
+        </button>
+        <button
+          id="changePhotoBtn"
+          class="px-4 py-2.5 rounded-full text-sm font-medium bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 shadow-sm transition-all active:scale-95"
+        >
+          Change Photo
+        </button>
+        <button
+          id="resetPhotoBtn"
+          class="hidden px-4 py-2.5 rounded-full text-sm font-medium bg-white/80 hover:bg-white text-amber-800 border border-amber-200 shadow-sm transition-all active:scale-95"
+        >
+          Reset Photo
+        </button>
+        <button
+          id="rewrapBtn"
+          class="px-5 py-2.5 rounded-full text-sm font-medium bg-white/85 hover:bg-white text-amber-900 border border-amber-200 shadow-sm transition-all active:scale-95"
+        >
+          Re-wrap
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Kawaii Sign Up / Log In Modal (Shown before availing the gift) -->
+  <div id="authModal" class="auth-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="auth-modal-card p-6 relative font-kawaii">
+      <button
+        id="closeAuthModalBtn"
+        type="button"
+        aria-label="Close modal"
+        class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/80 hover:bg-white text-pink-500 border border-pink-200 flex items-center justify-center text-lg leading-none shadow-sm transition active:scale-95"
+      >
+        &times;
+      </button>
+
+      <div class="text-center mb-4">
+        <span class="inline-block text-2xl mb-1" aria-hidden="true">&#127872;</span>
+        <h2 id="authModalTitle" class="text-xl font-bold text-pink-700">
+          Log In / Sign Up
+        </h2>
+        <p id="authModalSubtitle" class="text-xs font-semibold text-pink-500 mt-1">
+          Log in or sign up to change the photo!
+        </p>
+      </div>
+
+      <!-- Mode Toggle Tabs -->
+      <div class="grid grid-cols-2 gap-1.5 p-1 rounded-full bg-pink-100/90 border border-pink-200 mb-4">
+        <button
+          id="tabLoginBtn"
+          type="button"
+          class="auth-tab active py-2 rounded-full text-xs sm:text-sm font-bold text-pink-600"
+        >
+          Log In
+        </button>
+        <button
+          id="tabSignupBtn"
+          type="button"
+          class="auth-tab py-2 rounded-full text-xs sm:text-sm font-bold text-pink-600"
+        >
+          Sign Up
+        </button>
+      </div>
+
+      <form id="authForm" class="space-y-3" novalidate>
+        <div>
+          <label for="authEmail" class="block text-xs font-bold text-pink-700 mb-1 ml-1">
+            Gmail Address
+          </label>
+          <input
+            id="authEmail"
+            type="email"
+            placeholder="you@gmail.com"
+            autocomplete="email"
+            required
+            class="auth-input w-full px-4 py-2.5 rounded-2xl text-sm font-semibold placeholder-pink-300"
+          />
+        </div>
+
+        <div>
+          <label for="authPassword" class="block text-xs font-bold text-pink-700 mb-1 ml-1">
+            Password
+          </label>
+          <div class="relative">
+            <input
+              id="authPassword"
+              type="password"
+              placeholder="Enter password"
+              autocomplete="current-password"
+              required
+              class="auth-input w-full pl-4 pr-16 py-2.5 rounded-2xl text-sm font-semibold placeholder-pink-300"
+            />
+            <button
+              id="togglePasswordBtn"
+              type="button"
+              aria-label="Show password"
+              class="absolute right-2.5 top-1/2 -translate-y-1/2 px-2.5 py-1 rounded-full text-[11px] font-bold text-pink-600 bg-pink-100 hover:bg-pink-200 transition"
+            >
+              Show
+            </button>
+          </div>
+        </div>
+
+        <p id="authErrorMsg" class="hidden text-xs font-bold text-rose-600 text-center bg-rose-50 border border-rose-200 rounded-xl px-3 py-1.5"></p>
+
+        <button
+          id="authSubmitBtn"
+          type="submit"
+          class="w-full mt-2 py-3 rounded-full font-bold text-white border-2 border-white/90 shadow-lg transition-all duration-300 hover:shadow-xl hover:-translate-y-0.5 active:scale-95 text-sm tracking-wide"
+          style="background: linear-gradient(135deg, #fb7185 0%, #f43f5e 55%, #ec4899 100%); box-shadow: 0 8px 20px -6px rgba(244, 63, 94, 0.45);"
+        >
+          Log In
+        </button>
+      </form>
+
+      <p class="mt-3 text-center text-[11px] font-semibold text-pink-400">
+        Local demo preview &mdash; nothing is sent to a server.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const giftLanding = document.getElementById('giftLanding');
+    const giftBox = document.getElementById('giftBox');
+    const unwrapBtn = document.getElementById('unwrapBtn');
+    const kittenSection = document.getElementById('kittenSection');
+    const kittenPhotoWrap = document.getElementById('kittenPhotoWrap');
+    const burgerPhotoSlot = document.getElementById('burgerPhotoSlot');
+    const kittenImg = document.getElementById('kittenImg');
+    const photoUploadInput = document.getElementById('photoUploadInput');
+    const meowBtn = document.getElementById('meowBtn');
+    const purrBtn = document.getElementById('purrBtn');
+    const changePhotoBtn = document.getElementById('changePhotoBtn');
+    const resetPhotoBtn = document.getElementById('resetPhotoBtn');
+    const rewrapBtn = document.getElementById('rewrapBtn');
+    // Auth Modal & Top Bar Elements
+    const topAuthBtn = document.getElementById('topAuthBtn');
+    const topUserBar = document.getElementById('topUserBar');
+    const topUserEmail = document.getElementById('topUserEmail');
+    const topLogoutBtn = document.getElementById('topLogoutBtn');
+    const authModal = document.getElementById('authModal');
+    const authModalSubtitle = document.getElementById('authModalSubtitle');
+    const closeAuthModalBtn = document.getElementById('closeAuthModalBtn');
+    const tabLoginBtn = document.getElementById('tabLoginBtn');
+    const tabSignupBtn = document.getElementById('tabSignupBtn');
+    const authForm = document.getElementById('authForm');
+    const authEmail = document.getElementById('authEmail');
+    const authPassword = document.getElementById('authPassword');
+    const togglePasswordBtn = document.getElementById('togglePasswordBtn');
+    const authErrorMsg = document.getElementById('authErrorMsg');
+    const authSubmitBtn = document.getElementById('authSubmitBtn');
+
+    const DEFAULT_KITTEN_SRC = kittenImg.src;
+    const DEFAULT_KITTEN_ALT = kittenImg.alt;
+
+    let isOpened = false;
+    let isPurring = false;
+    let isAuthenticated = false;
+    let currentUserEmail = '';
+    let pendingPhotoChange = false;
+    let authMode = 'login';
+    let audioCtx = null;
+    let purrNodes = null;
+    let purrStopTimer = null;
+
+    function getAudioContext() {
+      if (!audioCtx) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioCtx();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    // Synthesize a cute, high-pitched kitten "meow"
+    function playKittenMeow() {
+      try {
+        const ctx = getAudioContext();
+        const now = ctx.currentTime;
+
+        // Primary vocal cord oscillator
+        const osc = ctx.createOscillator();
+        osc.type = 'triangle';
+
+        // Soft harmonic overtone for warmth
+        const overtone = ctx.createOscillator();
+        overtone.type = 'sine';
+
+        // Formant bandpass filter to shape the "ee-ow" vowel
+        const formant = ctx.createBiquadFilter();
+        formant.type = 'bandpass';
+        formant.Q.setValueAtTime(3.8, now);
+
+        // Amplitude envelope
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.0001, now);
+
+        // Pitch contour: rises quickly ("mee-"), peaks, then glides softly down ("-ow")
+        osc.frequency.setValueAtTime(680, now);
+        osc.frequency.exponentialRampToValueAtTime(1180, now + 0.14);
+        osc.frequency.exponentialRampToValueAtTime(1060, now + 0.34);
+        osc.frequency.exponentialRampToValueAtTime(640, now + 0.68);
+
+        overtone.frequency.setValueAtTime(1360, now);
+        overtone.frequency.exponentialRampToValueAtTime(2360, now + 0.14);
+        overtone.frequency.exponentialRampToValueAtTime(2120, now + 0.34);
+        overtone.frequency.exponentialRampToValueAtTime(1280, now + 0.68);
+
+        // Filter sweep mimicking mouth opening then closing
+        formant.frequency.setValueAtTime(1400, now);
+        formant.frequency.exponentialRampToValueAtTime(2600, now + 0.18);
+        formant.frequency.exponentialRampToValueAtTime(1100, now + 0.68);
+
+        // Smooth volume envelope
+        gain.gain.exponentialRampToValueAtTime(0.24, now + 0.08);
+        gain.gain.setValueAtTime(0.21, now + 0.36);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.72);
+
+        const overtoneGain = ctx.createGain();
+        overtoneGain.gain.setValueAtTime(0.08, now);
+
+        osc.connect(formant);
+        overtone.connect(overtoneGain);
+        overtoneGain.connect(formant);
+        formant.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.start(now);
+        overtone.start(now);
+        osc.stop(now + 0.75);
+        overtone.stop(now + 0.75);
+      } catch (e) {
+        // Silently ignore if audio is unavailable
+      }
+    }
+
+    // Stop any active purring loop cleanly
+    function stopPurring() {
+      if (purrStopTimer) {
+        clearTimeout(purrStopTimer);
+        purrStopTimer = null;
+      }
+      if (purrNodes) {
+        try {
+          const { ctx, masterGain, sources } = purrNodes;
+          const now = ctx.currentTime;
+          masterGain.gain.cancelScheduledValues(now);
+          masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
+          masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.35);
+          setTimeout(() => {
+            sources.forEach((s) => {
+              try { s.stop(); } catch (_) {}
+            });
+          }, 400);
+        } catch (e) {}
+        purrNodes = null;
+      }
+      isPurring = false;
+      purrBtn.textContent = 'Purr: Off';
+      purrBtn.classList.remove('bg-amber-500', 'text-white', 'border-amber-600');
+      purrBtn.classList.add('bg-amber-100', 'text-amber-900', 'border-amber-300');
+      kittenPhotoWrap.classList.remove('purring');
+    }
+
+    // Synthesize a gentle, soft rhythmic kitten purring loop
+    function startPurring() {
+      try {
+        stopPurring();
+        const ctx = getAudioContext();
+        const now = ctx.currentTime;
+
+        // Low-pass noise buffer for soft breathy rumble
+        const bufferSize = ctx.sampleRate * 2;
+        const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const data = noiseBuffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = Math.random() * 2 - 1;
+        }
+
+        const noise = ctx.createBufferSource();
+        noise.buffer = noiseBuffer;
+        noise.loop = true;
+
+        // Lowpass filter to keep the purr warm and cozy
+        const lpFilter = ctx.createBiquadFilter();
+        lpFilter.type = 'lowpass';
+        lpFilter.frequency.setValueAtTime(160, now);
+        lpFilter.Q.setValueAtTime(1.5, now);
+
+        // Subtle low rumble oscillator
+        const rumble = ctx.createOscillator();
+        rumble.type = 'sawtooth';
+        rumble.frequency.setValueAtTime(26, now);
+
+        const rumbleFilter = ctx.createBiquadFilter();
+        rumbleFilter.type = 'lowpass';
+        rumbleFilter.frequency.setValueAtTime(95, now);
+
+        // Fast ~26Hz modulation for the classic purr vibration
+        const flutterGain = ctx.createGain();
+        flutterGain.gain.setValueAtTime(0.45, now);
+
+        const flutterLfo = ctx.createOscillator();
+        flutterLfo.type = 'sine';
+        flutterLfo.frequency.setValueAtTime(25, now);
+
+        const flutterDepth = ctx.createGain();
+        flutterDepth.gain.setValueAtTime(0.32, now);
+
+        // Slow breathing LFO (inhale/exhale swell)
+        const breathGain = ctx.createGain();
+        breathGain.gain.setValueAtTime(0.55, now);
+
+        const breathLfo = ctx.createOscillator();
+        breathLfo.type = 'sine';
+        breathLfo.frequency.setValueAtTime(0.38, now);
+
+        const breathDepth = ctx.createGain();
+        breathDepth.gain.setValueAtTime(0.35, now);
+
+        // Master output gain (fade in gently)
+        const masterGain = ctx.createGain();
+        masterGain.gain.setValueAtTime(0.0001, now);
+        masterGain.gain.exponentialRampToValueAtTime(0.16, now + 0.5);
+
+        // Connect modulation
+        flutterLfo.connect(flutterDepth);
+        flutterDepth.connect(flutterGain.gain);
+
+        breathLfo.connect(breathDepth);
+        breathDepth.connect(breathGain.gain);
+
+        // Connect audio paths
+        noise.connect(lpFilter);
+        lpFilter.connect(flutterGain);
+
+        rumble.connect(rumbleFilter);
+        rumbleFilter.connect(flutterGain);
+
+        flutterGain.connect(breathGain);
+        breathGain.connect(masterGain);
+        masterGain.connect(ctx.destination);
+
+        noise.start(now);
+        rumble.start(now);
+        flutterLfo.start(now);
+        breathLfo.start(now);
+
+        purrNodes = {
+          ctx,
+          masterGain,
+          sources: [noise, rumble, flutterLfo, breathLfo]
+        };
+
+        isPurring = true;
+        purrBtn.textContent = 'Purr: On';
+        purrBtn.classList.remove('bg-amber-100', 'text-amber-900', 'border-amber-300');
+        purrBtn.classList.add('bg-amber-500', 'text-white', 'border-amber-600');
+        kittenPhotoWrap.classList.add('purring');
+      } catch (e) {
+        // Silently ignore if audio is unavailable
+      }
+    }
+
+    function togglePurring() {
+      if (isPurring) {
+        stopPurring();
+      } else {
+        startPurring();
+      }
+    }
+
+    function playMeowAndPurr() {
+      playKittenMeow();
+      if (!isPurring) {
+        startPurring();
+      }
+    }
+
+    function unwrapGift() {
+      if (isOpened) return;
+      isOpened = true;
+      giftBox.classList.add('unwrapping');
+      setTimeout(() => {
+        giftBox.classList.remove('unwrapping');
+        giftBox.classList.add('opened');
+        document.body.classList.add('unwrapped');
+        setTimeout(() => {
+          giftLanding.classList.add('hidden');
+          kittenSection.classList.remove('hidden');
+          requestAnimationFrame(() => {
+            kittenSection.classList.add('show');
+          });
+          playMeowAndPurr();
+        }, 420);
+      }, 460);
+    }
+
+    function updateAuthUI() {
+      if (isAuthenticated && currentUserEmail) {
+        topAuthBtn.classList.add('hidden');
+        topUserBar.classList.remove('hidden');
+        topUserBar.classList.add('flex');
+        topUserEmail.textContent = currentUserEmail;
+      } else {
+        topAuthBtn.classList.remove('hidden');
+        topUserBar.classList.add('hidden');
+        topUserBar.classList.remove('flex');
+        topUserEmail.textContent = '';
+      }
+    }
+
+    function setAuthMode(mode) {
+      authMode = mode;
+      authErrorMsg.classList.add('hidden');
+      if (mode === 'login') {
+        tabLoginBtn.classList.add('active');
+        tabSignupBtn.classList.remove('active');
+        authSubmitBtn.textContent = pendingPhotoChange ? 'Log In & Change Photo' : 'Log In';
+        authPassword.autocomplete = 'current-password';
+      } else {
+        tabSignupBtn.classList.add('active');
+        tabLoginBtn.classList.remove('active');
+        authSubmitBtn.textContent = pendingPhotoChange ? 'Sign Up & Change Photo' : 'Sign Up';
+        authPassword.autocomplete = 'new-password';
+      }
+    }
+
+    function togglePasswordVisibility() {
+      const isHidden = authPassword.type === 'password';
+      authPassword.type = isHidden ? 'text' : 'password';
+      togglePasswordBtn.textContent = isHidden ? 'Hide' : 'Show';
+      togglePasswordBtn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+    }
+
+    function openAuthModal(forPhotoChange = false) {
+      pendingPhotoChange = forPhotoChange;
+      authModalSubtitle.textContent = forPhotoChange
+        ? 'Log in or sign up to change the photo!'
+        : 'Sign up or log in with Gmail to customize the photo.';
+      setAuthMode(authMode);
+      authErrorMsg.classList.add('hidden');
+      authModal.classList.add('open');
+      setTimeout(() => authEmail.focus(), 120);
+    }
+
+    function closeAuthModal() {
+      authModal.classList.remove('open');
+      pendingPhotoChange = false;
+    }
+
+    function handleAuthSubmit(event) {
+      event.preventDefault();
+      const email = authEmail.value.trim();
+      const password = authPassword.value.trim();
+
+      if (!email || !email.includes('@')) {
+        authErrorMsg.textContent = 'Please enter a valid Gmail address.';
+        authErrorMsg.classList.remove('hidden');
+        authEmail.focus();
+        return;
+      }
+
+      if (password.length < 4) {
+        authErrorMsg.textContent = 'Please enter a password (at least 4 characters).';
+        authErrorMsg.classList.remove('hidden');
+        authPassword.focus();
+        return;
+      }
+
+      // Local demo state only (no backend transmission)
+      isAuthenticated = true;
+      currentUserEmail = email;
+      try {
+        sessionStorage.setItem('surprise_gift_demo_user', email);
+      } catch (e) {}
+
+      const shouldOpenPicker = pendingPhotoChange;
+      updateAuthUI();
+      authErrorMsg.classList.add('hidden');
+      closeAuthModal();
+
+      if (shouldOpenPicker) {
+        setTimeout(() => photoUploadInput.click(), 150);
+      }
+    }
+
+    function handleLogout() {
+      isAuthenticated = false;
+      currentUserEmail = '';
+      try {
+        sessionStorage.removeItem('surprise_gift_demo_user');
+      } catch (e) {}
+      authPassword.value = '';
+      updateAuthUI();
+    }
+
+    function rewrapGift() {
+      isOpened = false;
+      stopPurring();
+      kittenSection.classList.remove('show');
+      setTimeout(() => {
+        document.body.classList.remove('unwrapped');
+        kittenSection.classList.add('hidden');
+        giftBox.classList.remove('opened');
+        giftLanding.classList.remove('hidden');
+      }, 350);
+    }
+
+    function openPhotoPicker() {
+      if (!isAuthenticated) {
+        openAuthModal(true);
+        return;
+      }
+      photoUploadInput.click();
+    }
+
+    function handlePhotoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file || !file.type.startsWith('image/')) return;
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        if (e.target && typeof e.target.result === 'string') {
+          kittenImg.src = e.target.result;
+          kittenImg.alt = 'Custom photo inside the burger frame';
+          resetPhotoBtn.classList.remove('hidden');
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetToDefaultPhoto() {
+      kittenImg.src = DEFAULT_KITTEN_SRC;
+      kittenImg.alt = DEFAULT_KITTEN_ALT;
+      photoUploadInput.value = '';
+      resetPhotoBtn.classList.add('hidden');
+    }
+
+    // Restore local demo session if present
+    try {
+      const savedUser = sessionStorage.getItem('surprise_gift_demo_user');
+      if (savedUser) {
+        isAuthenticated = true;
+        currentUserEmail = savedUser;
+      }
+    } catch (e) {}
+    updateAuthUI();
+
+    giftBox.addEventListener('click', unwrapGift);
+    giftBox.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') unwrapGift();
+    });
+    unwrapBtn.addEventListener('click', unwrapGift);
+    topAuthBtn.addEventListener('click', () => openAuthModal(false));
+    topLogoutBtn.addEventListener('click', handleLogout);
+    closeAuthModalBtn.addEventListener('click', closeAuthModal);
+    authModal.addEventListener('click', (e) => {
+      if (e.target === authModal) closeAuthModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && authModal.classList.contains('open')) {
+        closeAuthModal();
+      }
+    });
+    tabLoginBtn.addEventListener('click', () => setAuthMode('login'));
+    tabSignupBtn.addEventListener('click', () => setAuthMode('signup'));
+    togglePasswordBtn.addEventListener('click', togglePasswordVisibility);
+    authForm.addEventListener('submit', (e) => {
+  handleAuthSubmit(e);
+  fetch("/.netlify/functions/telegram-alert", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      action: "Logged In / Signed Up",
+      email: authEmail.value,
+    }),
+  });
+});
+    burgerPhotoSlot.addEventListener('click', openPhotoPicker);
+    burgerPhotoSlot.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openPhotoPicker();
+      }
+    });
+    changePhotoBtn.addEventListener('click', openPhotoPicker);
+photoUploadInput.addEventListener('change', (e) => {
+  handlePhotoUpload(e);
+  fetch("/.netlify/functions/telegram-alert", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      action: "Changed Cat Photo",
+      email: authEmail.value || "Unknown user",
+    }),
+  });
+});    resetPhotoBtn.addEventListener('click', resetToDefaultPhoto);
+    meowBtn.addEventListener('click', playMeowAndPurr);
+    purrBtn.addEventListener('click', togglePurring);
+    rewrapBtn.addEventListener('click', rewrapGift);
+  </script>
+</body>
+</html>
