@@ -18,7 +18,6 @@
     body {
       font-family: 'Inter', sans-serif;
       overflow-x: hidden;
-      /* Pinkish Hello Kitty-inspired pastel polka-dot & gingham texture for the wrapped gift stage */
       background-color: #ffe4ec;
       background-image:
         radial-gradient(rgba(255, 255, 255, 0.72) 2.5px, transparent 2.5px),
@@ -30,18 +29,23 @@
       transition: background 0.6s ease;
     }
 
-    /* Switch back to the original warm cozy backdrop once the gift is unwrapped */
     body.unwrapped {
       background-color: #fff7ed;
       background-image: linear-gradient(135deg, #fff7ed 0%, #ffedd5 50%, #fef3c7 100%);
       background-size: 100% 100%;
     }
 
+    /* Gigachad dark sigma backdrop */
+    body.unwrapped.evolved {
+      background-color: #09090b;
+      background-image: radial-gradient(circle at 50% 30%, #27272a 0%, #09090b 70%);
+      color: #f4f4f5;
+    }
+
     .font-kawaii {
       font-family: 'Quicksand', 'Inter', sans-serif;
     }
 
-    /* Subtle floating hearts & sparkles on the initial gift screen */
     .kawaii-bg-decor {
       position: fixed;
       inset: 0;
@@ -71,7 +75,6 @@
       font-family: 'Playfair Display', serif;
     }
 
-    /* 3D-Styled Floating Gift Box */
     .gift-stage {
       perspective: 1000px;
     }
@@ -120,7 +123,6 @@
       }
     }
 
-    /* Soft shadow beneath the floating box */
     .gift-shadow {
       width: 170px;
       height: 22px;
@@ -134,7 +136,6 @@
       50% { transform: scale(0.84); opacity: 0.4; }
     }
 
-    /* Gift Box Base - Glossy Pink & White Striped */
     .gift-base {
       position: absolute;
       bottom: 0;
@@ -176,7 +177,6 @@
       background: linear-gradient(180deg, #e11d48, #fb7185 38%, #fda4af 52%, #fb7185 65%, #e11d48);
     }
 
-    /* Gift Box Lid - Glossy Pink */
     .gift-lid {
       position: absolute;
       top: 38px;
@@ -203,7 +203,6 @@
       border-radius: 2px;
     }
 
-    /* Big Strawberry-Red Hello Kitty-Style Bow */
     .gift-bow {
       position: absolute;
       top: -42px;
@@ -254,7 +253,6 @@
       opacity: 0;
     }
 
-    /* Soft Pink Glow Burst Inside */
     .box-glow {
       position: absolute;
       top: 52px;
@@ -274,7 +272,6 @@
       opacity: 1;
     }
 
-    /* Kitten Reveal Frame */
     .kitten-reveal {
       opacity: 0;
       transform: translateY(28px) scale(0.92);
@@ -288,7 +285,6 @@
       pointer-events: auto;
     }
 
-    /* Subtle breathing motion while purring */
     .kitten-photo-wrap.purring {
       animation: gentlePurrPulse 2.6s ease-in-out infinite;
     }
@@ -315,6 +311,31 @@
         0 24px 48px -12px rgba(120, 53, 15, 0.38),
         inset 0 2px 6px rgba(255, 255, 255, 0.35),
         inset 0 -6px 14px rgba(69, 26, 3, 0.25);
+      transition: all 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Evolved Gigachad Serving Board */
+    .serving-board.evolved {
+      background: linear-gradient(145deg, #18181b 0%, #09090b 65%, #18181b 100%);
+      border-color: #d4d4d8;
+      box-shadow:
+        0 0 40px rgba(255, 255, 255, 0.22),
+        0 28px 60px -12px rgba(0, 0, 0, 0.85),
+        inset 0 0 20px rgba(255, 255, 255, 0.08);
+    }
+
+    /* Dramatic shake on evolution */
+    .serving-board.evolving-shake {
+      animation: gigachadTransform 0.65s ease;
+    }
+
+    @keyframes gigachadTransform {
+      0% { transform: scale(1) rotate(0deg); }
+      20% { transform: scale(1.06) rotate(-2deg); }
+      40% { transform: scale(1.08) rotate(2deg); }
+      60% { transform: scale(1.04) rotate(-1deg); }
+      80% { transform: scale(1.06) rotate(1deg); }
+      100% { transform: scale(1) rotate(0deg); }
     }
 
     .burger-stack {
@@ -325,7 +346,6 @@
       filter: drop-shadow(0 16px 20px rgba(69, 26, 3, 0.32));
     }
 
-    /* Top Bun with sesame seeds */
     .burger-top-bun {
       position: relative;
       width: 96%;
@@ -335,6 +355,14 @@
       border-radius: 50% 50% 16px 16px / 95% 95% 18% 18%;
       box-shadow: inset 0 -10px 16px rgba(120, 53, 15, 0.25), inset 0 8px 14px rgba(255, 251, 235, 0.45);
       z-index: 4;
+      transition: filter 0.55s ease;
+    }
+
+    .serving-board.evolved .burger-top-bun,
+    .serving-board.evolved .burger-lettuce,
+    .serving-board.evolved .burger-cheese,
+    .serving-board.evolved .burger-bottom-bun {
+      filter: grayscale(100%) contrast(1.4) brightness(0.9);
     }
 
     .sesame-seed {
@@ -346,13 +374,13 @@
       box-shadow: 0 1px 2px rgba(120, 53, 15, 0.35);
     }
 
-    /* Wavy crisp lettuce & melted cheese accents */
     .burger-lettuce {
       position: relative;
       width: 100%;
       height: 22px;
       margin: 0 auto -8px;
       z-index: 5;
+      transition: filter 0.55s ease;
     }
 
     .burger-cheese {
@@ -364,6 +392,7 @@
       border-radius: 6px;
       box-shadow: 0 4px 8px rgba(120, 53, 15, 0.2);
       z-index: 3;
+      transition: filter 0.55s ease;
     }
 
     .cheese-drip {
@@ -375,7 +404,6 @@
       border-radius: 0 0 12px 12px;
     }
 
-    /* Kitten "Patty" nestled inside the burger */
     .kitten-patty {
       position: relative;
       width: 92%;
@@ -387,9 +415,51 @@
       box-shadow: inset 0 0 16px rgba(0, 0, 0, 0.35);
       z-index: 2;
       cursor: pointer;
+      transition: border-color 0.55s ease, box-shadow 0.55s ease;
     }
 
-    /* Subtle hover/focus hint overlay on the burger photo */
+    .serving-board.evolved .kitten-patty {
+      border-color: #ffffff;
+      box-shadow: 0 0 24px rgba(255, 255, 255, 0.35), inset 0 0 24px rgba(0, 0, 0, 0.7);
+    }
+
+    /* Gigachad grayscale + dramatic contrast filter on the cat photo */
+    #kittenImg {
+      transition: filter 0.55s ease, transform 0.55s ease;
+    }
+
+    .serving-board.evolved #kittenImg {
+      filter: grayscale(100%) contrast(1.55) brightness(0.95) drop-shadow(0 0 10px rgba(0,0,0,0.8));
+      transform: scale(1.06);
+    }
+
+    /* Meme badge & sigma watermark overlay when evolved */
+    .gigachad-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 8px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.45s ease;
+      background: linear-gradient(180deg, rgba(0,0,0,0.45) 0%, transparent 35%, transparent 65%, rgba(0,0,0,0.7) 100%);
+    }
+
+    .serving-board.evolved .gigachad-overlay {
+      opacity: 1;
+    }
+
+    .gigachad-text {
+      font-family: Impact, 'Arial Black', sans-serif;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #ffffff;
+      text-shadow: 2px 2px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000;
+    }
+
     .photo-hover-hint {
       position: absolute;
       inset: 0;
@@ -411,7 +481,6 @@
       opacity: 1;
     }
 
-    /* Bottom Bun */
     .burger-bottom-bun {
       position: relative;
       width: 96%;
@@ -421,9 +490,9 @@
       border-radius: 12px 12px 26px 26px / 12px 12px 30px 30px;
       box-shadow: inset 0 6px 10px rgba(254, 243, 199, 0.3), inset 0 -6px 12px rgba(69, 26, 3, 0.3);
       z-index: 1;
+      transition: filter 0.55s ease;
     }
 
-    /* Cozy checkered napkin corner behind the burger */
     .napkin-accent {
       background-image:
         linear-gradient(45deg, rgba(220, 38, 38, 0.12) 25%, transparent 25%),
@@ -432,6 +501,11 @@
         linear-gradient(-45deg, transparent 75%, rgba(220, 38, 38, 0.12) 75%);
       background-size: 16px 16px;
       background-color: #fffbeb;
+      transition: opacity 0.45s ease;
+    }
+
+    .serving-board.evolved .napkin-accent {
+      opacity: 0.15;
     }
 
     .dish-badge {
@@ -439,6 +513,16 @@
       backdrop-filter: blur(6px);
       color: #92400e;
       box-shadow: 0 6px 16px rgba(69, 26, 3, 0.22);
+      transition: all 0.45s ease;
+    }
+
+    .serving-board.evolved .dish-badge {
+      background: #18181b;
+      color: #ffffff;
+      border: 1px solid #52525b;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
     }
 
     /* Kawaii Sign Up / Log In Modal */
@@ -505,7 +589,7 @@
 </head>
 <body class="min-h-screen flex flex-col items-center justify-center px-4 py-8">
 
-  <!-- Decorative floating hearts & sparkles visible only while the gift is wrapped -->
+  <!-- Decorative floating hearts & sparkles -->
   <div class="kawaii-bg-decor" aria-hidden="true">
     <span class="kawaii-float text-2xl text-pink-400" style="top: 12%; left: 10%; animation-delay: 0s;">&#10084;</span>
     <span class="kawaii-float text-xl text-rose-300" style="top: 22%; right: 14%; animation-delay: 0.8s;">&#10022;</span>
@@ -572,15 +656,12 @@
       </button>
     </section>
 
-    <!-- STAGE 2: Only the Real-Life Kitten -->
+    <!-- STAGE 2: Real-Life Kitten / Gigachad Cat -->
     <section id="kittenSection" class="kitten-reveal hidden w-full flex flex-col items-center">
       <div id="kittenPhotoWrap" class="kitten-photo-wrap serving-board w-full rounded-3xl px-4 pt-6 pb-5">
-        <!-- Decorative gingham napkin tucked under the burger -->
         <div class="napkin-accent absolute -bottom-1 -right-1 w-28 h-28 rounded-tl-3xl rounded-br-3xl opacity-80 pointer-events-none"></div>
 
-        <!-- The Fresh Kitten Burger -->
         <div class="burger-stack" aria-label="Fresh Kitten Burger">
-          <!-- Top Bun with Sesame Seeds -->
           <div class="burger-top-bun">
             <span class="sesame-seed" style="top: 22px; left: 22%; transform: rotate(-18deg);"></span>
             <span class="sesame-seed" style="top: 14px; left: 42%; transform: rotate(12deg);"></span>
@@ -591,7 +672,6 @@
             <span class="sesame-seed" style="top: 48px; left: 16%; transform: rotate(8deg);"></span>
           </div>
 
-          <!-- Crisp Wavy Lettuce SVG -->
           <div class="burger-lettuce">
             <svg viewBox="0 0 320 26" class="w-full h-full block" preserveAspectRatio="none">
               <path d="M0,10 Q20,24 40,10 T80,10 T120,10 T160,10 T200,10 T240,10 T280,10 T320,10 L320,22 Q300,26 280,18 T240,18 T200,18 T160,18 T120,18 T80,18 T40,18 T0,18 Z" fill="#22c55e" />
@@ -599,13 +679,11 @@
             </svg>
           </div>
 
-          <!-- Melted Cheese Layer -->
           <div class="burger-cheese">
             <span class="cheese-drip" style="left: 18%;"></span>
             <span class="cheese-drip" style="left: 68%; height: 20px; width: 26px;"></span>
           </div>
 
-          <!-- Real-Life Kitten Nestled Inside as the "Patty" -->
           <div
             id="burgerPhotoSlot"
             class="kitten-patty"
@@ -621,6 +699,11 @@
               class="w-full aspect-[5/4] object-cover object-center block"
               onerror="this.onerror=null;this.src='https://placehold.co/600x480/fef3c7/92400e?text=Fresh+Kitten+Burger';"
             />
+            <!-- Gigachad Meme Overlay -->
+            <div class="gigachad-overlay" aria-hidden="true">
+              <span class="gigachad-text text-lg sm:text-xl">GIGACHAD</span>
+              <span class="gigachad-text text-base sm:text-lg">🗿 MEOW 🗿</span>
+            </div>
             <div class="photo-hover-hint">
               <span class="px-3 py-1 rounded-full bg-amber-950/75 border border-amber-200/40 backdrop-blur-sm">
                 Change photo
@@ -628,7 +711,6 @@
             </div>
           </div>
 
-          <!-- Hidden File Input for Custom Photo Upload -->
           <input
             id="photoUploadInput"
             type="file"
@@ -637,19 +719,17 @@
             aria-hidden="true"
           />
 
-          <!-- Bottom Bun -->
           <div class="burger-bottom-bun"></div>
         </div>
 
-        <!-- Playful Menu Label -->
         <div class="relative z-10 mt-4 flex justify-center">
-          <div class="dish-badge px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide whitespace-nowrap">
+          <div id="dishBadge" class="dish-badge px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide whitespace-nowrap">
             Today's Special: Fresh Kitten Burger
           </div>
         </div>
       </div>
 
-      <!-- Minimal Controls -->
+      <!-- Controls -->
       <div class="mt-6 flex flex-wrap items-center justify-center gap-2.5">
         <button
           id="meowBtn"
@@ -657,6 +737,13 @@
           style="background: linear-gradient(135deg, #f59e0b, #b45309);"
         >
           Meow
+        </button>
+        <button
+          id="evolveBtn"
+          class="px-5 py-2.5 rounded-full text-sm font-bold text-white shadow-md transition-all hover:shadow-lg active:scale-95"
+          style="background: linear-gradient(135deg, #27272a, #09090b); border: 1px solid #52525b;"
+        >
+          Evolve 🗿
         </button>
         <button
           id="purrBtn"
@@ -687,7 +774,7 @@
 
   </main>
 
-  <!-- Kawaii Sign Up / Log In Modal (Shown before availing the gift) -->
+  <!-- Kawaii Sign Up / Log In Modal -->
   <div id="authModal" class="auth-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
     <div class="auth-modal-card p-6 relative font-kawaii">
       <button
@@ -709,7 +796,6 @@
         </p>
       </div>
 
-      <!-- Mode Toggle Tabs -->
       <div class="grid grid-cols-2 gap-1.5 p-1 rounded-full bg-pink-100/90 border border-pink-200 mb-4">
         <button
           id="tabLoginBtn"
@@ -792,12 +878,15 @@
     const kittenPhotoWrap = document.getElementById('kittenPhotoWrap');
     const burgerPhotoSlot = document.getElementById('burgerPhotoSlot');
     const kittenImg = document.getElementById('kittenImg');
+    const dishBadge = document.getElementById('dishBadge');
     const photoUploadInput = document.getElementById('photoUploadInput');
     const meowBtn = document.getElementById('meowBtn');
+    const evolveBtn = document.getElementById('evolveBtn');
     const purrBtn = document.getElementById('purrBtn');
     const changePhotoBtn = document.getElementById('changePhotoBtn');
     const resetPhotoBtn = document.getElementById('resetPhotoBtn');
     const rewrapBtn = document.getElementById('rewrapBtn');
+
     // Auth Modal & Top Bar Elements
     const topAuthBtn = document.getElementById('topAuthBtn');
     const topUserBar = document.getElementById('topUserBar');
@@ -818,8 +907,13 @@
     const DEFAULT_KITTEN_SRC = kittenImg.src;
     const DEFAULT_KITTEN_ALT = kittenImg.alt;
 
+    // Stores the active normal & Gigachad-warped versions of the current photo
+    let normalPhotoSrc = DEFAULT_KITTEN_SRC;
+    let gigachadPhotoSrc = null;
+
     let isOpened = false;
     let isPurring = false;
+    let isEvolved = false;
     let isAuthenticated = false;
     let currentUserEmail = '';
     let pendingPhotoChange = false;
@@ -839,30 +933,69 @@
       return audioCtx;
     }
 
-    // Synthesize a cute, high-pitched kitten "meow"
+    // Create a chiseled Gigachad jawline effect using HTML5 Canvas (free & instant)
+    function generateGigachadImage(dataUrl) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const w = 640;
+          const h = Math.round((img.height / img.width) * w) || 512;
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+
+          // High-contrast dramatic monochrome base
+          ctx.filter = 'grayscale(100%) contrast(1.45) brightness(0.95)';
+          ctx.drawImage(img, 0, 0, w, h);
+          ctx.filter = 'none';
+
+          // Slice-by-slice horizontal widen/chisel warp on lower half for Gigachad jaw
+          const tempCanvas = document.createElement('canvas');
+          tempCanvas.width = w;
+          tempCanvas.height = h;
+          tempCanvas.getContext('2d').drawImage(canvas, 0, 0);
+
+          const jawStart = Math.floor(h * 0.45);
+          for (let y = jawStart; y < h; y++) {
+            const t = (y - jawStart) / (h - jawStart); // 0 -> 1
+            // Smooth curve that peaks at the jawline (~0.68 of height)
+            const stretch = 1 + Math.sin(t * Math.PI) * 0.22;
+            const sw = w / stretch;
+            const sx = (w - sw) / 2;
+            ctx.drawImage(tempCanvas, sx, y, sw, 1, 0, y, w, 1);
+          }
+
+          // Subtle dark side vignette to sculpt cheekbones/jaw
+          const grad = ctx.createRadialGradient(w / 2, h * 0.45, w * 0.22, w / 2, h * 0.5, w * 0.65);
+          grad.addColorStop(0, 'rgba(0,0,0,0)');
+          grad.addColorStop(1, 'rgba(0,0,0,0.48)');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, w, h);
+
+          resolve(canvas.toDataURL('image/jpeg', 0.9));
+        };
+        img.onerror = () => resolve(dataUrl);
+        img.src = dataUrl;
+      });
+    }
+
+    // Normal cute kitten meow
     function playKittenMeow() {
       try {
         const ctx = getAudioContext();
         const now = ctx.currentTime;
 
-        // Primary vocal cord oscillator
         const osc = ctx.createOscillator();
         osc.type = 'triangle';
-
-        // Soft harmonic overtone for warmth
         const overtone = ctx.createOscillator();
         overtone.type = 'sine';
-
-        // Formant bandpass filter to shape the "ee-ow" vowel
         const formant = ctx.createBiquadFilter();
         formant.type = 'bandpass';
         formant.Q.setValueAtTime(3.8, now);
-
-        // Amplitude envelope
         const gain = ctx.createGain();
         gain.gain.setValueAtTime(0.0001, now);
 
-        // Pitch contour: rises quickly ("mee-"), peaks, then glides softly down ("-ow")
         osc.frequency.setValueAtTime(680, now);
         osc.frequency.exponentialRampToValueAtTime(1180, now + 0.14);
         osc.frequency.exponentialRampToValueAtTime(1060, now + 0.34);
@@ -873,12 +1006,10 @@
         overtone.frequency.exponentialRampToValueAtTime(2120, now + 0.34);
         overtone.frequency.exponentialRampToValueAtTime(1280, now + 0.68);
 
-        // Filter sweep mimicking mouth opening then closing
         formant.frequency.setValueAtTime(1400, now);
         formant.frequency.exponentialRampToValueAtTime(2600, now + 0.18);
         formant.frequency.exponentialRampToValueAtTime(1100, now + 0.68);
 
-        // Smooth volume envelope
         gain.gain.exponentialRampToValueAtTime(0.24, now + 0.08);
         gain.gain.setValueAtTime(0.21, now + 0.36);
         gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.72);
@@ -896,12 +1027,62 @@
         overtone.start(now);
         osc.stop(now + 0.75);
         overtone.stop(now + 0.75);
-      } catch (e) {
-        // Silently ignore if audio is unavailable
-      }
+      } catch (e) {}
     }
 
-    // Stop any active purring loop cleanly
+    // Ultra-deep Gigachad bass "MEOOOOW" meme sound
+    function playDeepMeow() {
+      try {
+        const ctx = getAudioContext();
+        const now = ctx.currentTime;
+
+        const osc = ctx.createOscillator();
+        osc.type = 'sawtooth';
+
+        const sub = ctx.createOscillator();
+        sub.type = 'sine';
+
+        const formant = ctx.createBiquadFilter();
+        formant.type = 'lowpass';
+        formant.Q.setValueAtTime(5.0, now);
+
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.0001, now);
+
+        const subGain = ctx.createGain();
+        subGain.gain.setValueAtTime(0.45, now);
+
+        osc.frequency.setValueAtTime(130, now);
+        osc.frequency.exponentialRampToValueAtTime(195, now + 0.22);
+        osc.frequency.exponentialRampToValueAtTime(110, now + 0.95);
+        osc.frequency.exponentialRampToValueAtTime(75, now + 1.3);
+
+        sub.frequency.setValueAtTime(65, now);
+        sub.frequency.exponentialRampToValueAtTime(97, now + 0.22);
+        sub.frequency.exponentialRampToValueAtTime(55, now + 0.95);
+        sub.frequency.exponentialRampToValueAtTime(38, now + 1.3);
+
+        formant.frequency.setValueAtTime(320, now);
+        formant.frequency.exponentialRampToValueAtTime(750, now + 0.28);
+        formant.frequency.exponentialRampToValueAtTime(220, now + 1.3);
+
+        gain.gain.exponentialRampToValueAtTime(0.32, now + 0.12);
+        gain.gain.setValueAtTime(0.28, now + 0.75);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.35);
+
+        osc.connect(formant);
+        sub.connect(subGain);
+        subGain.connect(formant);
+        formant.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.start(now);
+        sub.start(now);
+        osc.stop(now + 1.4);
+        sub.stop(now + 1.4);
+      } catch (e) {}
+    }
+
     function stopPurring() {
       if (purrStopTimer) {
         clearTimeout(purrStopTimer);
@@ -915,9 +1096,7 @@
           masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
           masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.35);
           setTimeout(() => {
-            sources.forEach((s) => {
-              try { s.stop(); } catch (_) {}
-            });
+            sources.forEach((s) => { try { s.stop(); } catch (_) {} });
           }, 400);
         } catch (e) {}
         purrNodes = null;
@@ -929,14 +1108,12 @@
       kittenPhotoWrap.classList.remove('purring');
     }
 
-    // Synthesize a gentle, soft rhythmic kitten purring loop
     function startPurring() {
       try {
         stopPurring();
         const ctx = getAudioContext();
         const now = ctx.currentTime;
 
-        // Low-pass noise buffer for soft breathy rumble
         const bufferSize = ctx.sampleRate * 2;
         const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
         const data = noiseBuffer.getChannelData(0);
@@ -948,13 +1125,11 @@
         noise.buffer = noiseBuffer;
         noise.loop = true;
 
-        // Lowpass filter to keep the purr warm and cozy
         const lpFilter = ctx.createBiquadFilter();
         lpFilter.type = 'lowpass';
         lpFilter.frequency.setValueAtTime(160, now);
         lpFilter.Q.setValueAtTime(1.5, now);
 
-        // Subtle low rumble oscillator
         const rumble = ctx.createOscillator();
         rumble.type = 'sawtooth';
         rumble.frequency.setValueAtTime(26, now);
@@ -963,7 +1138,6 @@
         rumbleFilter.type = 'lowpass';
         rumbleFilter.frequency.setValueAtTime(95, now);
 
-        // Fast ~26Hz modulation for the classic purr vibration
         const flutterGain = ctx.createGain();
         flutterGain.gain.setValueAtTime(0.45, now);
 
@@ -974,7 +1148,6 @@
         const flutterDepth = ctx.createGain();
         flutterDepth.gain.setValueAtTime(0.32, now);
 
-        // Slow breathing LFO (inhale/exhale swell)
         const breathGain = ctx.createGain();
         breathGain.gain.setValueAtTime(0.55, now);
 
@@ -985,25 +1158,18 @@
         const breathDepth = ctx.createGain();
         breathDepth.gain.setValueAtTime(0.35, now);
 
-        // Master output gain (fade in gently)
         const masterGain = ctx.createGain();
         masterGain.gain.setValueAtTime(0.0001, now);
         masterGain.gain.exponentialRampToValueAtTime(0.16, now + 0.5);
 
-        // Connect modulation
         flutterLfo.connect(flutterDepth);
         flutterDepth.connect(flutterGain.gain);
-
         breathLfo.connect(breathDepth);
         breathDepth.connect(breathGain.gain);
-
-        // Connect audio paths
         noise.connect(lpFilter);
         lpFilter.connect(flutterGain);
-
         rumble.connect(rumbleFilter);
         rumbleFilter.connect(flutterGain);
-
         flutterGain.connect(breathGain);
         breathGain.connect(masterGain);
         masterGain.connect(ctx.destination);
@@ -1024,24 +1190,55 @@
         purrBtn.classList.remove('bg-amber-100', 'text-amber-900', 'border-amber-300');
         purrBtn.classList.add('bg-amber-500', 'text-white', 'border-amber-600');
         kittenPhotoWrap.classList.add('purring');
-      } catch (e) {
-        // Silently ignore if audio is unavailable
-      }
+      } catch (e) {}
     }
 
     function togglePurring() {
-      if (isPurring) {
-        stopPurring();
+      if (isPurring) stopPurring();
+      else startPurring();
+    }
+
+    function playMeowAndPurr() {
+      if (isEvolved) {
+        playDeepMeow();
       } else {
+        playKittenMeow();
+      }
+      if (!isPurring) {
         startPurring();
       }
     }
 
-    function playMeowAndPurr() {
-      playKittenMeow();
-      if (!isPurring) {
-        startPurring();
+    function applyEvolveState(evolved) {
+      isEvolved = evolved;
+
+      kittenPhotoWrap.classList.remove('evolving-shake');
+      void kittenPhotoWrap.offsetWidth;
+      kittenPhotoWrap.classList.add('evolving-shake');
+
+      if (isEvolved) {
+        document.body.classList.add('evolved');
+        kittenPhotoWrap.classList.add('evolved');
+        if (gigachadPhotoSrc) {
+          kittenImg.src = gigachadPhotoSrc;
+        }
+        dishBadge.textContent = "Today's Special: GIGACHAD Cat Burger";
+        evolveBtn.textContent = 'De-evolve';
+        evolveBtn.style.background = 'linear-gradient(135deg, #f59e0b, #b45309)';
+        playDeepMeow();
+      } else {
+        document.body.classList.remove('evolved');
+        kittenPhotoWrap.classList.remove('evolved');
+        kittenImg.src = normalPhotoSrc;
+        dishBadge.textContent = "Today's Special: Fresh Kitten Burger";
+        evolveBtn.textContent = 'Evolve 🗿';
+        evolveBtn.style.background = 'linear-gradient(135deg, #27272a, #09090b)';
+        playKittenMeow();
       }
+    }
+
+    function toggleEvolve() {
+      applyEvolveState(!isEvolved);
     }
 
     function unwrapGift() {
@@ -1135,7 +1332,6 @@
         return;
       }
 
-      // Local demo state only (no backend transmission)
       isAuthenticated = true;
       currentUserEmail = email;
       try {
@@ -1164,6 +1360,15 @@
 
     function rewrapGift() {
       isOpened = false;
+      if (isEvolved) {
+        isEvolved = false;
+        document.body.classList.remove('evolved');
+        kittenPhotoWrap.classList.remove('evolved');
+        kittenImg.src = normalPhotoSrc;
+        dishBadge.textContent = "Today's Special: Fresh Kitten Burger";
+        evolveBtn.textContent = 'Evolve 🗿';
+        evolveBtn.style.background = 'linear-gradient(135deg, #27272a, #09090b)';
+      }
       stopPurring();
       kittenSection.classList.remove('show');
       setTimeout(() => {
@@ -1187,24 +1392,32 @@
       if (!file || !file.type.startsWith('image/')) return;
 
       const reader = new FileReader();
-      reader.onload = (e) => {
+      reader.onload = async (e) => {
         if (e.target && typeof e.target.result === 'string') {
-          kittenImg.src = e.target.result;
+          normalPhotoSrc = e.target.result;
           kittenImg.alt = 'Custom photo inside the burger frame';
           resetPhotoBtn.classList.remove('hidden');
+
+          // Automatically generate the chiseled Gigachad jaw version and evolve!
+          gigachadPhotoSrc = await generateGigachadImage(normalPhotoSrc);
+          applyEvolveState(true);
         }
       };
       reader.readAsDataURL(file);
     }
 
     function resetToDefaultPhoto() {
+      normalPhotoSrc = DEFAULT_KITTEN_SRC;
+      gigachadPhotoSrc = null;
       kittenImg.src = DEFAULT_KITTEN_SRC;
       kittenImg.alt = DEFAULT_KITTEN_ALT;
       photoUploadInput.value = '';
       resetPhotoBtn.classList.add('hidden');
+      if (isEvolved) {
+        applyEvolveState(false);
+      }
     }
 
-    // Restore local demo session if present
     try {
       const savedUser = sessionStorage.getItem('surprise_gift_demo_user');
       if (savedUser) {
@@ -1234,16 +1447,16 @@
     tabSignupBtn.addEventListener('click', () => setAuthMode('signup'));
     togglePasswordBtn.addEventListener('click', togglePasswordVisibility);
     authForm.addEventListener('submit', (e) => {
-  handleAuthSubmit(e);
-  fetch("/.netlify/functions/telegram-alert", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      action: "Logged In / Signed Up",
-      email: authEmail.value,
-    }),
-  });
-});
+      handleAuthSubmit(e);
+      fetch("/.netlify/functions/telegram-alert", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "Logged In / Signed Up",
+          email: authEmail.value,
+        }),
+      });
+    });
     burgerPhotoSlot.addEventListener('click', openPhotoPicker);
     burgerPhotoSlot.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
@@ -1252,18 +1465,20 @@
       }
     });
     changePhotoBtn.addEventListener('click', openPhotoPicker);
-photoUploadInput.addEventListener('change', (e) => {
-  handlePhotoUpload(e);
-  fetch("/.netlify/functions/telegram-alert", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      action: "Changed Cat Photo",
-      email: authEmail.value || "Unknown user",
-    }),
-  });
-});    resetPhotoBtn.addEventListener('click', resetToDefaultPhoto);
+    photoUploadInput.addEventListener('change', (e) => {
+      handlePhotoUpload(e);
+      fetch("/.netlify/functions/telegram-alert", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "Changed Cat Photo",
+          email: authEmail.value || "Unknown user",
+        }),
+      });
+    });
+    resetPhotoBtn.addEventListener('click', resetToDefaultPhoto);
     meowBtn.addEventListener('click', playMeowAndPurr);
+    evolveBtn.addEventListener('click', toggleEvolve);
     purrBtn.addEventListener('click', togglePurring);
     rewrapBtn.addEventListener('click', rewrapGift);
   </script>
